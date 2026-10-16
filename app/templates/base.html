@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}CampusWell{% endblock %}</title>
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.2"></script>
+
+  <style>
+    /* Smooth fade animation */
+    .fade-in {
+      animation: fadeIn 0.4s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-100 to-slate-200 text-slate-900 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white/80 backdrop-blur shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center fade-in">
+      <a href="{% url 'home' %}" class="text-2xl sm:text-3xl font-extrabold text-sky-600 tracking-tight hover:text-sky-700 transition">
+        CampusWell
+      </a>
+
+      <!-- Desktop Navbar -->
+      <nav class="hidden md:flex gap-6 items-center text-sm font-medium">
+        <a href="{% url 'resources' %}" class="hover:text-sky-600 transition">Resources</a>
+        <a href="{% url 'forum-list' %}" class="hover:text-sky-600 transition">Peer Support</a>
+        <a href="{% url 'booking' %}" class="hover:text-sky-600 transition">Book Counsellor</a>
+
+        {% if user.is_authenticated %}
+          <span class="text-slate-700">Hi, {{ user.username }}</span>
+        {% else %}
+          <a href="/admin/login/" class="px-4 py-2 bg-sky-600 text-white rounded-lg shadow hover:bg-sky-700 transition">
+            Sign In
+          </a>
+        {% endif %}
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-lg hover:bg-slate-100 focus:outline-none transition" aria-label="Toggle Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navbar Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-6 py-4 space-y-3 shadow-inner">
+      <a href="{% url 'resources' %}" class="block hover:text-sky-600 transition font-medium">Resources</a>
+      <a href="{% url 'forum-list' %}" class="block hover:text-sky-600 transition font-medium">Peer Support</a>
+      <a href="{% url 'booking' %}" class="block hover:text-sky-600 transition font-medium">Book Counsellor</a>
+
+      <div class="pt-2 border-t border-slate-100">
+        {% if user.is_authenticated %}
+          <span class="block text-slate-700 font-medium">Hi, {{ user.username }}</span>
+        {% else %}
+          <a href="/admin/login/" class="inline-block w-full text-center px-4 py-2 bg-sky-600 text-white rounded-lg shadow hover:bg-sky-700 transition">
+            Sign In
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const toggleBtn = document.getElementById("mobile-menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (toggleBtn && mobileMenu) {
+        toggleBtn.addEventListener("click", function () {
+          mobileMenu.classList.toggle("hidden");
+        });
+      }
+    });
+  </script>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-6xl mx-auto p-6 fade-in">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto p-6 text-sm text-slate-600 mt-10 border-t border-slate-300/60 fade-in">
+    <div class="text-center">
+      © {{ now.year }} <span class="font-semibold text-sky-700">CampusWell</span> — confidential, stigma-free support.
+    </div>
+  </footer>
+</body>
+</html>

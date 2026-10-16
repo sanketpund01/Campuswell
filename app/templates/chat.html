@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto h-[82vh] flex flex-col bg-slate-50/40 backdrop-blur-xl border border-teal-100/50 shadow-2xl rounded-3xl overflow-hidden animate-fade-in">
+    
+    <!-- Top Calming Header -->
+    <div class="px-4 py-4 sm:px-6 bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-600 text-white flex flex-col sm:flex-row gap-4 justify-between sm:items-center shadow-lg border-b border-teal-500/20">
+        <div class="flex items-center gap-3">
+            <div class="relative">
+                <div class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center text-xl shadow-inner animate-pulse">
+                    🌱
+                </div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-teal-600 rounded-full"></span>
+            </div>
+            <div>
+                <h3 class="font-bold text-base tracking-wide">CampusWell Companion</h3>
+                <p class="text-[11px] text-teal-100/90">Confidential Mental Health First-Aid</p>
+            </div>
+        </div>
+        <div class="flex gap-2 w-full sm:w-auto justify-between sm:justify-end">
+            <a href="{% url 'clear-chat' %}" class="text-xs bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-1.5 rounded-full backdrop-blur-md font-semibold text-teal-50 transition-all flex items-center gap-1.5 justify-center cursor-pointer no-underline flex-1 sm:flex-initial">
+                🔄 New Chat
+            </a>
+            <button id="trigger-helplines-modal" class="text-xs bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/40 px-3 py-1.5 rounded-full backdrop-blur-md font-semibold text-rose-100 transition-all flex items-center gap-1.5 justify-center cursor-pointer flex-1 sm:flex-initial">
+                🚨 Emergency Contacts
+            </button>
+        </div>
+    </div>
+
+    <!-- Chat Bubbles Area -->
+    <div id="chat-box" class="flex-1 overflow-y-auto p-6 space-y-4 bg-gradient-to-b from-teal-50/10 via-slate-50/20 to-teal-50/10 scroll-smooth">
+        
+        <!-- Welcome Message Card if no messages are present -->
+        {% if not chat_messages %}
+        <div id="welcome-message" class="text-center py-10 px-6 max-w-md mx-auto space-y-4 bg-white/80 border border-teal-100/50 rounded-2xl shadow-sm">
+            <div class="inline-block p-4 rounded-full bg-teal-50 text-teal-600 text-3xl">
+                ✨
+            </div>
+            <h4 class="text-base font-bold text-slate-800">Hi, I'm CampusWell</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+                I can help you navigate stress, anxiety, or loneliness. Think of me as a digital wellness first-aid kit.
+            </p>
+            <div class="text-[10px] text-teal-600 font-semibold bg-teal-50/80 py-1.5 px-3 rounded-lg inline-block">
+                🔒 Confidential & Private Session
+            </div>
+        </div>
+        {% endif %}
+
+        {% for msg in chat_messages %}
+            <div class="flex {% if msg.sender == 'user' %}justify-end{% else %}justify-start{% endif %}">
+                <div class="max-w-[80%] md:max-w-[70%] px-4 py-3 rounded-2xl text-[13px] shadow-sm leading-relaxed transition-all
+                    {% if msg.sender == 'user' %}
+                        bg-gradient-to-br from-teal-600 to-teal-500 text-white rounded-tr-none shadow-teal-100/20
+                    {% else %}
+                        bg-white text-slate-700 border border-slate-200/50 rounded-tl-none
+                    {% endif %}">
+                    <p class="whitespace-pre-wrap break-words">{{ msg.message }}</p>
+                    <span class="block text-[9px] mt-1.5 text-right {% if msg.sender == 'user' %}text-teal-200{% else %}text-slate-400{% endif %}">
+                        {{ msg.created_at|date:"h:i A" }}
+                    </span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Quick Suggestions Chips -->
+    <div class="px-6 py-2 bg-white/50 border-t border-teal-100/30 flex gap-2 overflow-x-auto scrollbar-none">
+        <button onclick="sendQuickMessage('I\'m feeling extremely stressed about my exams.')" class="flex-shrink-0 text-xs px-3.5 py-1.5 bg-white border border-teal-100 text-slate-600 rounded-full hover:bg-teal-50 hover:border-teal-200 transition-all font-medium cursor-pointer">📝 Exam Stress</button>
+        <button onclick="sendQuickMessage('I feel lonely and haven\'t made any friends at college.')" class="flex-shrink-0 text-xs px-3.5 py-1.5 bg-white border border-teal-100 text-slate-600 rounded-full hover:bg-teal-50 hover:border-teal-200 transition-all font-medium cursor-pointer">🤝 Feeling Lonely</button>
+        <button onclick="sendQuickMessage('Can you guide me through a quick relaxation exercise?')" class="flex-shrink-0 text-xs px-3.5 py-1.5 bg-white border border-teal-100 text-slate-600 rounded-full hover:bg-teal-50 hover:border-teal-200 transition-all font-medium cursor-pointer">🧘 Relaxation Breathing</button>
+        <button onclick="sendQuickMessage('I can\'t sleep because my mind is racing.')" class="flex-shrink-0 text-xs px-3.5 py-1.5 bg-white border border-teal-100 text-slate-600 rounded-full hover:bg-teal-50 hover:border-teal-200 transition-all font-medium cursor-pointer">🛌 Sleep Help</button>
+    </div>
+
+    <!-- Bottom Input Area -->
+    <div class="p-4 bg-white border-t border-slate-100 flex flex-col gap-2">
+        <form id="chat-form" class="flex gap-2">
+            <input type="text"
+                   id="user-input"
+                   placeholder="How are you feeling today?"
+                   autocomplete="off"
+                   class="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition bg-slate-50 text-xs text-slate-700 font-sans"
+                   required>
+            <button type="submit"
+                    id="send-btn"
+                    class="px-5 py-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-semibold text-xs shadow-md hover:from-teal-700 hover:to-emerald-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all flex items-center gap-1.5 cursor-pointer">
+                <span>Send</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<!-- Helplines Overlay Modal -->
+<div id="helplines-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 transition-all">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-rose-100">
+        <div class="bg-rose-500 px-6 py-4 text-white flex justify-between items-center">
+            <h4 class="font-bold text-sm">🚨 Emergency Help & Helplines</h4>
+            <button id="close-modal" class="text-white hover:text-rose-100 text-2xl font-bold cursor-pointer border-0 bg-transparent">&times;</button>
+        </div>
+        <div class="p-6 space-y-4 text-slate-600 text-xs">
+            <p class="font-medium text-rose-600">If you are in immediate danger or having thoughts of self-harm, please contact these services right away:</p>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/50 space-y-2">
+                <div class="font-semibold text-slate-800">🏫 Campus Emergency Desk</div>
+                <div class="text-slate-500">Available 24/7: +91-9999-8888-77</div>
+            </div>
+            <div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-100/50 space-y-2">
+                <div class="font-semibold text-rose-800">📞 National Helpline Numbers</div>
+                <div class="text-slate-600"><strong>India (AASRA):</strong> 91-9820466726</div>
+                <div class="text-slate-600"><strong>US/Canada:</strong> Dial 988 (24/7 Lifeline)</div>
+            </div>
+            <p class="text-[10px] text-slate-400">Your safety is important. Please connect with human support.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const chatBox = document.getElementById("chat-box");
+    const chatForm = document.getElementById("chat-form");
+    const userInput = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+    const welcomeMsg = document.getElementById("welcome-message");
+    const helplinesModal = document.getElementById("helplines-modal");
+    const triggerModal = document.getElementById("trigger-helplines-modal");
+    const closeModal = document.getElementById("close-modal");
+
+    // Scroll to bottom
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Modal Control
+    triggerModal.addEventListener("click", function(e) {
+        e.preventDefault();
+        helplinesModal.classList.remove("hidden");
+    });
+    closeModal.addEventListener("click", function() {
+        helplinesModal.classList.add("hidden");
+    });
+    helplinesModal.addEventListener("click", function(e) {
+        if(e.target === helplinesModal) {
+            helplinesModal.classList.add("hidden");
+        }
+    });
+
+    // Append Message helper
+    function appendMessage(sender, text) {
+        if (welcomeMsg) {
+            welcomeMsg.remove();
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'} animate-fade-in`;
+
+        const bubble = document.createElement("div");
+        bubble.className = `max-w-[80%] md:max-w-[70%] px-4 py-3 rounded-2xl text-[13px] shadow-sm leading-relaxed ${
+            sender === 'user' 
+                ? 'bg-gradient-to-br from-teal-600 to-teal-500 text-white rounded-tr-none' 
+                : 'bg-white text-slate-700 border border-slate-200/50 rounded-tl-none'
+        }`;
+
+        const textPara = document.createElement("p");
+        textPara.className = "whitespace-pre-wrap break-words";
+        textPara.innerText = text;
+        bubble.appendChild(textPara);
+
+        // Add Timestamp
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const timeSpan = document.createElement("span");
+        timeSpan.className = `block text-[9px] mt-1.5 text-right ${sender === 'user' ? 'text-teal-200' : 'text-slate-400'}`;
+        timeSpan.innerText = timeStr;
+        bubble.appendChild(timeSpan);
+
+        wrapper.appendChild(bubble);
+        chatBox.appendChild(wrapper);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // Show Typing Indicator
+    function showLoading() {
+        const loadingDiv = document.createElement("div");
+        loadingDiv.id = "loading-message";
+        loadingDiv.className = "flex justify-start animate-pulse";
+        loadingDiv.innerHTML = `
+            <div class="bg-white text-slate-400 border border-slate-200/40 px-4 py-3 rounded-2xl rounded-tl-none text-sm shadow-sm flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+                <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+                <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+            </div>
+        `;
+        chatBox.appendChild(loadingDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // Remove Typing Indicator
+    function removeLoading() {
+        const loading = document.getElementById("loading-message");
+        if (loading) {
+            loading.remove();
+        }
+    }
+
+    // Send Message
+    async function sendMessage(message) {
+        appendMessage("user", message);
+        showLoading();
+        sendBtn.disabled = true;
+
+        try {
+            const response = await fetch("/chat/api/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": "{{ csrf_token }}"
+                },
+                body: JSON.stringify({ message: message })
+            });
+
+            const data = await response.json();
+            removeLoading();
+
+            if (data.reply) {
+                appendMessage("bot", data.reply);
+            } else if (data.error) {
+                appendMessage("bot", "An error occurred: " + data.error);
+            }
+        } catch (error) {
+            removeLoading();
+            appendMessage("bot", "Unable to connect to the server. Please check your internet connection.");
+            console.error(error);
+        } finally {
+            sendBtn.disabled = false;
+        }
+    }
+
+    chatForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const message = userInput.value.trim();
+        if (!message) return;
+        userInput.value = "";
+        sendMessage(message);
+    });
+
+    // Make quick suggestions accessible
+    window.sendQuickMessage = function(message) {
+        sendMessage(message);
+    };
+});
+</script>
+
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+/* Hide scrollbar for clean chip flow */
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+</style>
+{% endblock %}

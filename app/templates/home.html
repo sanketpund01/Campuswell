@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center fade-in">
+
+  <!-- Left Section -->
+  <div class="space-y-5">
+    <h1 class="text-3xl md:text-5xl font-extrabold leading-tight text-sky-700 drop-shadow-sm">
+      Digital Mental Health and Psychological Support System 
+      <span class="block text-sky-500 text-2xl md:text-4xl mt-1">for Students in Higher Education</span>
+    </h1>
+
+    <p class="text-lg text-slate-700 max-w-md">
+      AI-guided first-aid, multilingual self-help resources, book counsellors, and join moderated peer-support communities.
+    </p>
+
+    <div class="flex gap-4 pt-2">
+      <a href="{% url 'chat-send' %}" class="px-6 py-3 bg-sky-600 text-white rounded-xl shadow hover:bg-sky-700 hover:shadow-lg transition-all">
+        Start Chat
+      </a>
+      <a href="{% url 'booking' %}" class="px-6 py-3 border border-sky-600 text-sky-700 rounded-xl hover:bg-sky-50 hover:shadow transition-all">
+        Book Counsellor
+      </a>
+    </div>
+  </div>
+
+  <!-- Right Section -->
+  <div class="bg-white/90 backdrop-blur p-8 rounded-2xl shadow-lg border border-slate-200 fade-in">
+
+    <!-- Added Image -->
+    <div class="w-full h-full mb-6">
+      <img 
+        src="/static/images/chart.png" 
+        alt="Mental Health Illustration" 
+        class="w-full h-full object-cover rounded-xl shadow-md"
+      >
+    </div>
+
+    {% comment %} <h3 class="text-xl font-bold text-sky-700">Featured Resources</h3> {% endcomment %}
+
+    <ul class="mt-5 space-y-4">
+      {% for r in resources %}
+        <li class="p-4 rounded-xl border border-slate-200 hover:border-sky-300 hover:shadow-md transition cursor-pointer">
+          <a href="{% url 'resource-detail' r.pk %}" class="font-semibold text-sky-700 hover:underline">
+            {{ r.title }}
+          </a>
+          <p class="text-sm text-slate-600 mt-1">
+            {{ r.description|truncatechars:120 }}
+          </p>
+        </li>
+      {% empty %}
+        {% comment %} <li class="text-slate-600">No resources published yet.</li> {% endcomment %}
+      {% endfor %}
+    </ul>
+  </div>
+
+</section>
+{% endblock %}

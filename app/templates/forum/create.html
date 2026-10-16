@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Create Post{% endblock %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto bg-white/90 backdrop-blur-xl p-8 rounded-2xl shadow-2xl border border-slate-200 fade-in">
+
+  <!-- Page Heading -->
+  <h2 class="text-3xl font-extrabold text-center text-purple-700 drop-shadow mb-6">
+    ✍️ Create a Forum Post
+  </h2>
+
+  <form method="POST" class="space-y-6">
+    {% csrf_token %}
+
+    <!-- Post Title -->
+    <div>
+      <label class="block text-slate-700 font-semibold mb-2">Post Title</label>
+      <input type="text" name="title" required
+        class="w-full px-5 py-3 rounded-xl border border-slate-300 bg-slate-50 shadow-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition">
+    </div>
+
+    <!-- Content Box -->
+    <div>
+      <label class="block text-slate-700 font-semibold mb-2">Content</label>
+      <textarea name="content" rows="6" required
+        class="w-full px-5 py-3 rounded-xl border border-slate-300 bg-slate-50 shadow-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition"></textarea>
+    </div>
+
+    <!-- Submit Button -->
+    <button
+      class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 via-sky-600 to-blue-600 text-white font-bold text-lg shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all">
+      🚀 Publish Post
+    </button>
+
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Success{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto mt-10 p-8 bg-white/90 backdrop-blur-xl shadow-xl rounded-2xl border border-slate-200 text-center fade-in">
+  
+  <div class="flex justify-center mb-6">
+    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center shadow-inner animate-pulse">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="text-3xl font-extrabold text-slate-800 drop-shadow-sm">
+    Booking Successful!
+  </h2>
+
+  <p class="mt-4 text-slate-600 text-sm md:text-base leading-relaxed">
+    Thank you! A confirmation message has been successfully sent to your mobile number and email.
+  </p>
+  <p class="text-slate-500 text-xs mt-1">Our counsellors will reach out to you shortly to finalize details.</p>
+
+  <a href="/" class="inline-block mt-8 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-semibold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+    Back to Home
+  </a>
+</div>
+{% endblock %}

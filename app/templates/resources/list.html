@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Resources{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-10">
+
+  <!-- Page header -->
+  <header class="text-center mb-8">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-sky-600 to-teal-400">
+      Helpful Mental Health Resources
+    </h1>
+    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">
+      Curated guides, helplines and evidence-based resources to support students with mental health concerns.
+    </p>
+  </header>
+
+  <!-- Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <!-- If resources provided by backend, render them -->
+    {% if resources %}
+      {% for resource in resources %}
+      <article class="bg-white/90 backdrop-blur rounded-2xl p-5 shadow-lg border border-slate-200 transform transition hover:-translate-y-2 hover:shadow-2xl">
+        <h2 class="text-lg font-semibold text-sky-700 mb-2">{{ resource.title }}</h2>
+        <p class="text-slate-600 mb-4">{{ resource.short_description }}</p>
+        <div class="flex items-center justify-between">
+          <small class="text-xs text-slate-400">Updated: {% if resource.updated_at %}{{ resource.updated_at|date:'M d, Y' }}{% endif %}</small>
+          <a href="/resources/{{ resource.id }}/" class="inline-block px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-purple-600 to-sky-600 text-white shadow hover:opacity-95 transition">
+            Read more →
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+
+    <!-- Fallback static resources (when DB is empty) -->
+    {% else %}
+
+      <!-- Resource 1 -->
+      <article class="bg-white/95 rounded-2xl p-5 shadow-lg border border-slate-200 transform transition hover:-translate-y-2 hover:shadow-2xl">
+        <h2 class="text-lg font-semibold text-rose-600 mb-2">Understanding Depression</h2>
+        <p class="text-slate-600 mb-4">Symptoms, common causes, evidence-based treatments (CBT, medication), and when to seek urgent care.</p>
+        <div class="flex items-center justify-between">
+          <small class="text-xs text-slate-400">Guide</small>
+          {% comment %} <a href="/resources/{{ resource.id }}/" class="inline-block px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-rose-500 to-yellow-500 text-white shadow"> {% endcomment %}
+            {% comment %} Read more → {% endcomment %}
+          {% comment %} </a> {% endcomment %}
+        </div>
+      </article>
+
+      <!-- Resource 2 -->
+      <article class="bg-white/95 rounded-2xl p-5 shadow-lg border border-slate-200 transform transition hover:-translate-y-2 hover:shadow-2xl">
+        <h2 class="text-lg font-semibold text-indigo-600 mb-2">Anxiety & Panic Disorders</h2>
+        <p class="text-slate-600 mb-4">Clinical overview, breathing and grounding exercises, and therapy approaches (CBT, exposure therapy).</p>
+        <div class="flex items-center justify-between">
+          <small class="text-xs text-slate-400">Guide</small>
+          {% comment %} <a href="#" class="inline-block px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-indigo-500 to-sky-500 text-white shadow"> {% endcomment %}
+            {% comment %} Read more → {% endcomment %}
+          {% comment %} </a> {% endcomment %}
+        </div>
+      </article>
+
+      <!-- Resource 3 -->
+      <article class="bg-white/95 rounded-2xl p-5 shadow-lg border border-slate-200 transform transition hover:-translate-y-2 hover:shadow-2xl">
+        <h2 class="text-lg font-semibold text-emerald-600 mb-2">Managing Stress</h2>
+        <p class="text-slate-600 mb-4">Practical stress reduction: sleep hygiene, time-management, progressive muscle relaxation, mindfulness.</p>
+        <div class="flex items-center justify-between">
+          <small class="text-xs text-slate-400">Practical</small>
+          {% comment %} <a href="#" class="inline-block px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-emerald-500 to-teal-400 text-white shadow"> {% endcomment %}
+            {% comment %} Read more → {% endcomment %}
+          {% comment %} </a> {% endcomment %}
+        </div>
+      </article>
+
+      <!-- Resource 4 -->
+      <article class="bg-white/95 rounded-2xl p-5 shadow-lg border border-slate-200 transform transition hover:-translate-y-2 hover:shadow-2xl">
+        <h2 class="text-lg font-semibold text-pink-600 mb-2">Suicidal Thoughts — Emergency Steps</h2>
+        <p class="text-slate-600 mb-4">Immediate steps, how to create a safety plan, and a list of crisis helplines (local & national).</p>
+        <div class="flex items-center justify-between">
+          <small class="text-xs text-slate-400">Emergency</small>
+          {% comment %} <a href="#" class="inline-block px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow"> {% endcomment %}
+            {% comment %} Read more → {% endcomment %}
+          {% comment %} </a> {% endcomment %}
+        </div>
+      </article>
+
+      <!-- Resource 5 -->
+      <article class="bg-white/95 rounded-2xl p-5 shadow-lg border border-slate-200 transform transition hover:-translate-y-2 hover:shadow-2xl">
+        <h2 class="text-lg font-semibold text-yellow-600 mb-2">Addiction & Substance Use</h2>
+        <p class="text-slate-600 mb-4">Signs of dependence, detox options, medical treatments, and support groups / rehab referrals.</p>
+        <div class="flex items-center justify-between">
+          <small class="text-xs text-slate-400">Support</small>
+          {% comment %} <a href="#" class="inline-block px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-yellow-500 to-orange-400 text-white shadow"> {% endcomment %}
+            {% comment %} Read more → {% endcomment %}
+          {% comment %} </a> {% endcomment %}
+        </div>
+      </article>
+
+      <!-- Resource 6 -->
+      <article class="bg-white/95 rounded-2xl p-5 shadow-lg border border-slate-200 transform transition hover:-translate-y-2 hover:shadow-2xl">
+        <h2 class="text-lg font-semibold text-sky-600 mb-2">Sleep Disorders (Insomnia)</h2>
+        <p class="text-slate-600 mb-4">Clinical causes of insomnia and proven behavioral approaches (CBT-I), sleep hygiene, and referral tips.</p>
+        <div class="flex items-center justify-between">
+          <small class="text-xs text-slate-400">Health</small>
+          {% comment %} <a href="#" class="inline-block px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-sky-500 to-cyan-400 text-white shadow"> {% endcomment %}
+            {% comment %} Read more → {% endcomment %}
+          {% comment %} </a> {% endcomment %}
+        </div>
+      </article>
+
+    {% endif %}
+  </div>
+
+  <!-- small footer note -->
+  <p class="text-center text-xs text-slate-400 mt-8">
+    If you need immediate help, call your local emergency number or a national suicide prevention helpline.
+  </p>
+</div>
+<!-- Video Resources Section -->
+<h2 class="text-2xl font-bold text-sky-700 mt-14 mb-6 text-center">Helpful Video Guides</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+  <!-- Video 1 -->
+  <div class="bg-white/95 rounded-2xl p-4 shadow-lg border border-slate-200">
+    <h3 class="text-lg font-semibold text-purple-600 mb-2 text-center">Depression Explained</h3>
+    <div class="rounded-xl overflow-hidden shadow aspect-video w-full">
+     <iframe class="w-full h-full" src="https://www.youtube.com/embed/RDxMxOKpoQQ?si=UmSbA2xrPeo093Ar" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Video 2 -->
+  <div class="bg-white/95 rounded-2xl p-4 shadow-lg border border-slate-200">
+    <h3 class="text-lg font-semibold text-emerald-600 mb-2 text-center">How to Manage Anxiety</h3>
+    <div class="rounded-xl overflow-hidden shadow aspect-video w-full">
+     <iframe class="w-full h-full" src="https://www.youtube.com/embed/qq0DBeFdDlM?si=0xt3EJE5K52QCB_F" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Video 3 -->
+  <div class="bg-white/95 rounded-2xl p-4 shadow-lg border border-slate-200">
+    <h3 class="text-lg font-semibold text-pink-600 mb-2 text-center">Mindfulness Meditation</h3>
+    <div class="rounded-xl overflow-hidden shadow aspect-video w-full">
+      <iframe class="w-full h-full" src="https://www.youtube.com/embed/HjfQ_0eN3Zc?si=RQuhuwgGzyoe9BWT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

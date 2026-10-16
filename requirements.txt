@@ -1,0 +1,14 @@
+Django>=4.2
+djangorestframework
+psycopg2-binary
+gunicorn
+celery[redis]
+redis
+django-environ
+django-crispy-forms
+crispy-tailwind
+whitenoise
+django-cors-headers
+django-allauth   # optional for SSO
+python-dotenv
+google-generativeai
